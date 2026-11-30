@@ -179,6 +179,28 @@ This works exactly as in
 [copier-pixi-python](https://github.com/avcopan/copier-pixi-python#updating-against-template-changes):
 it runs `copier update` against the latest [released version](#releasing-the-template) of the template, and commits the update if there are no conflicts, or else prints the conflicted files and the commands to commit the update.
 To try out template changes that have not been released yet, run `pixi run copier-update --vcs-ref=HEAD`.
+Copier only asks the questions the template added since the last update; to answer them without prompts (e.g. as an agent), pass `-d <key>=<value>` or `--defaults`.
+
+#### Resolving Conflicts
+
+Conflicts are written as inline `<<<<<<<` / `>>>>>>>` markers, and the files are also unmerged in the Git index, so the usual tools work: `git mergetool`, or `git checkout --ours <path>` (the project) and `git checkout --theirs <path>` (the new template).
+`git show :1:<path>` shows the old template's version.
+
+- **Keep the project's own content:** the README body, and the dependencies and tasks the project added to `pixi.toml`.
+- **Take the template's tooling:** `scripts/*.sh`, `.claude/rules/project.md`, `.claude/settings.json`, and the skills in `.agents/skills/`.
+  Put project-specific instructions in `CLAUDE.md` rather than editing these.
+- **Don't hand-merge `pixi.lock`.** Resolve `pixi.toml`, then run `pixi lock` and stage the new lock.
+  If `pixi.toml` itself has conflict markers, `pixi run` won't work, so run `./scripts/conflicts.sh` directly.
+- **Read the [changelog](CHANGELOG.md)** entries between the old and new version to see what each conflicting change is for.
+
+Then finish with the commands that `pixi run copier-update` printed:
+```sh
+./scripts/conflicts.sh   # checks that no markers are left
+git add --all
+git commit -m "Update against template <version>"
+```
+To abort the whole update instead, run `git reset && git checkout . && git clean -d -i` (`git merge --abort` doesn't work here).
+If `copier update` fails with "Unknown revision", the project was generated from a template with uncommitted changes; `copier recopy` regenerates it from the saved answers, overwriting local changes, so review the diff.
 
 ### Developing the Template
 

@@ -43,11 +43,11 @@ The goal is a prompt that a fresh session could turn into a good vision and plan
 2. **Take stock of the resources.**
    - The code repos in `repos.txt`: read each one's `README.md`, `CLAUDE.md` and `AGENTS.md`.
    - The intent files (`intent/`), if there are any, and the material already in this repo (papers, proposals, notes, data descriptions).
-   - The shared reference library: read `~/proj/ref/INDEX.md` and note the groups that matter here.
+   - A shared reference library, if your global instructions name one: read its index and note the parts that matter here.
 3. **Find the gaps.** List the resources that would help but aren't on disk: papers, manuals, repos to clone, data, prior art, things to ask collaborators for.
    Help the user add them.
    Material for this project alone goes in this repo, with an index file.
-   Material that other projects could use goes in the reference library, following `~/proj/ref/CLAUDE.md`.
+   Material that other projects could use goes in the shared reference library, if there is one, following its own instructions.
    Whatever can't be added yet goes in the prompt as a resource still wanted.
 4. **Write `PROMPT.md`** from [`templates/PROMPT.md`](templates/PROMPT.md).
    - Put the resources in a numbered "Read first" list, in the order to read them, with a path for each and the part that matters.
