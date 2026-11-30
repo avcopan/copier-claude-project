@@ -160,9 +160,10 @@ Once you have reviewed the generated plan, `PROMPT.md` is deleted, with a `HISTO
 
 #### Intent Doc
 
-`INTENT.md` holds the project's current understanding of how its codes are meant to work and be used, and why, by topic and in the present tense.
-A project spanning several codes uses an `intent/` folder instead, with a `README.md` index and one file per code.
-Unlike the planning files it doesn't need a plan: `.claude/rules/project.md` tells Claude to create it (from the skill's `templates/INTENT.md`) the first time you say how a code is meant to work, and to update it whenever an answer or aside adds to that, in any session.
+`intent/` holds the project's current understanding of how its codes are meant to work and be used, and why, by topic and in the present tense.
+Unlike the planning files it doesn't need a plan: `.claude/rules/project.md` tells Claude to create it (from the skill's `templates/intent/`) the first time you say how a code is meant to work, and to update it whenever an answer or aside adds to that, in any session.
+**Start generic, split over time:** everything goes in `intent/general.md` until a group of statements clearly belongs together, then moves to its own file, named after the package it is about (`autostorage.md`, `autoengine-es.md`) or, for a concept or several packages, after the topic (`kinetics.md`); `intent/README.md` indexes them.
+So nothing is lost for lack of a file: an aside with no clear home goes in `general.md`.
 **Not a log:** superseded statements are rewritten in place; the dated decisions stay in the `VISION.md` decision log, which links to the sections they changed.
 **Converging:** its last section, "What isn't clear yet", lists the gaps Claude has noticed, as questions; Claude asks one when it becomes relevant and moves the answer into the body, and `/project-plan` lists them in its status report.
 **Contradictions** with an existing statement are raised with you, not silently replaced.

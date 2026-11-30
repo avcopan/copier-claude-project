@@ -1,6 +1,6 @@
 ---
 name: project-plan
-description: Set up and maintain this project repo's planning documents (PROMPT.md, VISION.md, PLAN.md, HISTORY.md, guides/, and the INTENT.md intent doc). Use when the user wants to start planning a project, gather resources for a plan, write or generate the plan, bring an older PLAN.md or TODO.md into this layout, see what is left to do, or write a guide for a plan step (code skeletons and steps for the user to implement).
+description: Set up and maintain this project repo's planning documents (PROMPT.md, VISION.md, PLAN.md, HISTORY.md, guides/, and the intent/ folder). Use when the user wants to start planning a project, gather resources for a plan, write or generate the plan, bring an older PLAN.md or TODO.md into this layout, see what is left to do, or write a guide for a plan step (code skeletons and steps for the user to implement).
 ---
 
 # Project planning documents
@@ -15,7 +15,7 @@ Skeletons for all of them are in [`templates/`](templates/).
 | `VISION.md` | What is being built and why: architecture, principles, names, and a dated decision log |
 | `PLAN.md` | Open and future work only, starting with `## Now` |
 | `HISTORY.md` | Completed work, newest first |
-| `INTENT.md` (or `intent/`) | How the codes are meant to work and be used, and why: the current understanding by topic, ending with "What isn't clear yet". Unlike the others it can exist without a plan; `.claude/rules/project.md` ("Intent doc") says how it grows |
+| `intent/` | How the codes are meant to work and be used, and why: the current understanding, starting in `general.md` and split by topic or package over time, each file ending with "What isn't clear yet"; `README.md` indexes the files. Unlike the others it can exist without a plan; `.claude/rules/project.md` ("Intent doc") says how it grows |
 | `guides/YYYY-MM-DD-short-slug.md` | A guide for one `PLAN.md` step (the date it was written): code skeletons and the steps to implement, each with a check. A folder `guides/<slug>/README.md` is allowed when the guide has support files (scripts, data, spec code) |
 
 ## Pick the stage
@@ -42,7 +42,7 @@ The goal is a prompt that a fresh session could turn into a good vision and plan
 1. **Ask the user** for what you can't find out yourself: the goal, their own responsibilities in it, the deliverables and deadlines, what is out of scope, and decisions already made.
 2. **Take stock of the resources.**
    - The code repos in `repos.txt`: read each one's `README.md`, `CLAUDE.md` and `AGENTS.md`.
-   - The intent doc (`INTENT.md` or `intent/`), if there is one, and the material already in this repo (papers, proposals, notes, data descriptions).
+   - The intent files (`intent/`), if there are any, and the material already in this repo (papers, proposals, notes, data descriptions).
    - The shared reference library: read `~/proj/ref/INDEX.md` and note the groups that matter here.
 3. **Find the gaps.** List the resources that would help but aren't on disk: papers, manuals, repos to clone, data, prior art, things to ask collaborators for.
    Help the user add them.
@@ -67,7 +67,7 @@ If this session already holds a lot of other context, suggest starting a new one
    - Later phases have checkable steps, a deliverable, and a way to verify them.
    - Link to files instead of copying their text. Keep architecture and rationale in `VISION.md`.
    - Collect everything the user must answer under "Open questions", each with a recommendation and the phase it blocks.
-4. Write **`INTENT.md`** from [`templates/INTENT.md`](templates/INTENT.md) if it doesn't exist (`intent/README.md` plus one file per code if the project spans several): how the codes are meant to work and be used, as far as the prompt says, and what it leaves unclear under "What isn't clear yet".
+4. Write **`intent/`** from [`templates/intent/`](templates/intent/) if it doesn't exist (`README.md` and `general.md`, plus a file per package or topic only where the prompt says enough to fill one): how the codes are meant to work and be used, as far as the prompt says, and what it leaves unclear under "What isn't clear yet".
    If it exists, add what the prompt says that it doesn't.
    Decision-log rows that shape it link to its sections.
 5. Write **`HISTORY.md`** from [`templates/HISTORY.md`](templates/HISTORY.md), with a first entry for the work done so far: the project set-up and the resources gathered.
@@ -125,4 +125,4 @@ When the step is finished, its `HISTORY.md` entry links to the guide, and the fi
 1. Check `## Now` against reality: for each step, look at the repos (and package indexes, if a step is a release) to see whether it is in fact done.
 2. Move finished steps to `HISTORY.md`, as the rules describe, linking each step's guide if it has one.
 3. When `## Now` is empty, promote the next phase's steps into it.
-4. Report what is left: the `## Now` list, then the open questions that block it, then the questions under "What isn't clear yet" in the intent doc.
+4. Report what is left: the `## Now` list, then the open questions that block it, then the questions under "What isn't clear yet" in each intent file.

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The intent doc is always an `intent/` folder: `README.md` (an index naming the packages each file touches) and `general.md`, a catch-all for anything without a clearer home, so no aside is skipped for lack of a file. Files are split out of it by topic over time, named after the importable package (`autostorage.md`, or `autoengine-es.md` for a subpackage) or, for a concept or several packages, after the topic. The single-file `INTENT.md` is gone, and the skill's skeletons are `templates/intent/README.md` and `templates/intent/general.md`. A project with an `INTENT.md` moves it to `intent/general.md` and adds the README
+
 ## [0.0.8] - 2026-11-30
 
 ### Added

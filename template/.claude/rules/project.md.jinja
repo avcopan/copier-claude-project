@@ -29,22 +29,27 @@ Put project-specific instructions in `CLAUDE.md` instead.
 
 ## Intent doc
 
-`INTENT.md` holds the project's current understanding of how its codes are meant to work and be used, and why.
+`intent/` holds the project's current understanding of how its codes are meant to work and be used, and why.
 It grows from the user's answers and asides, so the picture gets clearer over time.
-A project spanning several codes uses an `intent/` folder instead: a `README.md` index and one file per code.
 It stays in this repo; code repos keep their own docs standalone.
 
-- Read it before designing anything in the project.
-- When the user's answer or aside says how a code is meant to work or be used, update the intent doc in the same turn, beside any decision record, even when the session is about something else.
+- **Files.** `intent/README.md` indexes the files, one line each, with the packages each one touches.
+  `intent/general.md` is the catch-all: anything without a clearer home goes there.
+  The others are split out of it by topic over time, never planned up front.
+  A file about one package's code or API is named after the importable package (`autostorage.md`), or the package and a subpackage for part of one (`autoengine-es.md`); a conceptual file, or one spanning several packages, gets a topic slug (`kinetics.md`).
+- Read the README, then the files that matter, before designing anything in the project.
+- When the user's answer or aside says how a code is meant to work or be used, record it in the same turn, beside any decision record, even when the session is about something else.
+  If no file clearly fits, it goes in `general.md`: never skip one for lack of a home.
   Commit, push, and say where it went.
-  Create it from the `project-plan` skill's `templates/INTENT.md` if it doesn't exist yet.
-- Write it by topic, in the present tense: rewrite a superseded statement in place rather than appending, and leave the history to git and the decision log.
+  If `intent/` doesn't exist yet, create it from the `project-plan` skill's `templates/intent/`.
+- Write by topic, in the present tense: rewrite a superseded statement in place rather than appending, and leave the history to git and the decision log.
   Say whose a statement is and when (`(the user, YYYY-MM-DD)`) where a reader needs it, and mark anything not yet decided as proposed or open.
 - A new statement that contradicts an existing one is raised with the user, not silently replaced.
-- Its last section, "What isn't clear yet", lists the gaps in the understanding as questions.
+- Each file ends with "What isn't clear yet", the gaps in the understanding as questions.
   Ask one when it becomes relevant, and move the answer into the body.
+- **Split** a group of statements into its own file when it clearly belongs together (a package, a topic), or when a file passes about 500 lines.
+  Move each statement to exactly one file, fix links to the moved sections, and update the README in the same commit.
 - Before ending a decision session, check that the context of every answer landed there.
-- Split a file by topic when it passes about 500 lines.
 
 ## Planning documents
 
@@ -65,7 +70,7 @@ This section applies once the project has a `PLAN.md`.
   In `HISTORY.md`, say what now exists (repos, versions, branches) and, if the work went differently than planned, how and why.
 - When the direction changes, update `VISION.md` first, then `PLAN.md`.
   Record each decision in the decision log of `VISION.md`, and link to it from `HISTORY.md` instead of repeating it.
-  A decision that changes the intent doc links to the section it changed.
+  A decision that changes an intent file links to the section it changed.
 - An open step links to its guide.
   When the step is done, its `HISTORY.md` entry links to the guide instead, and the file is kept.
   Guides are written to `guides/` (`/project-plan`), never kept only in Claude's plan file.
