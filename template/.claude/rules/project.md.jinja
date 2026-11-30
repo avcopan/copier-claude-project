@@ -8,13 +8,15 @@ Put project-specific instructions in `CLAUDE.md` instead.
 
 | path | Git repo? | what it holds |
 |---|---|---|
-| `~/proj/{{project_name}}/` (this repo) | yes | Context for Claude: instructions, notes, TODOs, plans, reference files, and `repos.txt` |
-| `~/code/{{project_name}}/` | no | Just a parent folder for the code repos |
-| `~/code/{{project_name}}/<repo>/` | yes | The code repositories being developed in this project, listed in `repos.txt` |
+| this repo | yes | Context for Claude: instructions, notes, TODOs, plans, reference files, and `repos.txt` |
+| the code directory | no | Just a parent folder for the code repos |
+| `<code directory>/<repo>/` | yes | The code repositories being developed in this project, listed in `repos.txt` |
+
+The code directory is `~/code/{{project_name}}/` unless `local.env` sets `CODE_DIR`; `pixi run status` prints it.
 
 ## Working with the code repos
 
-- Code changes go in the code repos and are committed there, with `git -C ~/code/{{project_name}}/<repo> ...` or after `cd`-ing into the repo.
+- Code changes go in the code repos and are committed there, with `git -C <code directory>/<repo> ...` or after `cd`-ing into the repo.
   Notes, TODOs, and plans go in this repo.
   Never commit files from one repo to another.
 - Before working in a code repo, read its `CLAUDE.md`, `AGENTS.md`, and `README.md`, if they exist.
@@ -25,7 +27,9 @@ Put project-specific instructions in `CLAUDE.md` instead.
   Facts about this workspace (where TODOs live, where sibling repos are cloned, how the repos relate to this project) go in this repo instead.
 - If a repo listed in `repos.txt` is missing, ask the user to run `pixi run bootstrap`.
   `pixi run status` shows the state of each repo.
-- To add a repo, clone it into `~/code/{{project_name}}/<name>`, add a `<name> <url> [branch] [upstream=<url>]` line to `repos.txt` (`upstream=` gives a fork's original repo, which bootstrap adds as the `upstream` remote), and remind the user to commit and push this repo.
+- To add a repo, add a `<name> <url> [branch] [upstream=<url>]` line to `repos.txt` and run `pixi run bootstrap`, then remind the user to commit and push this repo.
+  `upstream=` gives a fork's original repo, which bootstrap adds as the `upstream` remote.
+  Write `{user}` for the GitHub user in the URL of a repo that each person works on in their own fork (`git@github.com:{user}/<name>.git`); bootstrap replaces it with each person's `GITHUB_USER`.
 
 ## Intent doc
 

@@ -11,7 +11,7 @@ Read the relevant section before changing anything.
 - Generate a scratch project, including uncommitted template changes:
   `pixi exec --spec copier copier copy --vcs-ref=HEAD --defaults -d project_name=demo <abs path to this repo> <dest>`.
   Use absolute paths, because a relative template path is stored relative to the cwd.
-  To test `bootstrap.sh` without touching `~/code`, set `CODE_DIR`.
+  To test `bootstrap.sh` without touching `~/code`, set `CODE_DIR` (and `GITHUB_USER` for `{user}` lines).
 - There is no automated template test; verify changes by hand in a scratch project (see "Testing the Template" in the README).
   Also test `pixi run copier-update` and releases by hand in a real project generated from the template.
 - `pixi run pre-commit` runs this repo's hooks (shellcheck on all scripts, actionlint, clean-tree check).
@@ -25,6 +25,9 @@ Read the relevant section before changing anything.
 - Keep the template minimal: it should only contain the bones that every project needs.
 - `template/scripts/copier-update.sh` and `conflicts.sh` are copies of the ones in `template/scripts/` of [copier-pixi-python](https://github.com/avcopan/copier-pixi-python); keep them in sync.
 - `template/scripts/bootstrap.sh` is POSIX `sh`, never changes existing clones (except to add a missing `upstream` remote), and must keep supporting `<group>/<name>` paths (e.g. a reference library grouped by topic).
+  It replaces `{user}` in the URLs with `GITHUB_USER` (so each collaborator clones their own fork), stops with an error rather than guess it, and skips an `upstream` that resolves to the repo's own URL.
+  It reads `CODE_DIR` and `GITHUB_USER` from the environment, else from the gitignored `local.env` (documented in the template-owned `local.env.example`), and only as plain `KEY=VALUE` lines, never with `.` or `eval`.
+  For a non-default `CODE_DIR` it writes `.claude/settings.local.json`, or prints the snippet if that file exists.
 - Files the user owns after the first copy are listed in `_skip_if_exists` (`CLAUDE.md`, `repos.txt`).
   Instructions that should follow template updates go in `template/.claude/rules/project.md.jinja` instead.
 - `project.md` is loaded in every session, so keep it to short, always-on rules.

@@ -6,18 +6,52 @@
 #
 # The code directory is ~/code/<project>, where <project> is the name of this project
 # directory (e.g. ~/proj/sm -> ~/code/sm). CODE_DIR overrides it.
-# A line's optional upstream=<url> field adds an `upstream` remote (for forks).
+# {user} in a URL (also in upstream=) is replaced by GITHUB_USER, so each person
+# clones their own fork; GITHUB_USER falls back to `git config github.user`.
+# CODE_DIR and GITHUB_USER are read from the environment, else from local.env
+# (gitignored; see local.env.example).
+# A line's optional upstream=<url> field adds an `upstream` remote (for forks); it
+# is skipped when it resolves to the same URL as the repo itself.
 # Existing clones are never modified (no pull, reset, or delete), except that a
 # missing `upstream` remote is added; an existing one is never changed.
 set -eu
 
 project_dir=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 manifest="$project_dir/repos.txt"
-code_dir=${CODE_DIR:-"$HOME/code/$(basename -- "$project_dir")"}
+local_env="$project_dir/local.env"
+
+# Read CODE_DIR and GITHUB_USER from local.env, unless set in the environment.
+# Only plain KEY=VALUE lines are read (optionally quoted); nothing is evaluated.
+env_code_dir=${CODE_DIR-}
+env_github_user=${GITHUB_USER-}
+file_code_dir=
+file_github_user=
+if [ -f "$local_env" ]; then
+    while IFS= read -r line || [ -n "$line" ]; do
+        case $line in "" | "#"*) continue ;; esac
+        key=${line%%=*}
+        value=${line#*=}
+        case $value in
+            \"*\") value=${value#\"} value=${value%\"} ;;
+            \'*\') value=${value#\'} value=${value%\'} ;;
+        esac
+        case $key in
+            CODE_DIR) file_code_dir=$value ;;
+            GITHUB_USER) file_github_user=$value ;;
+            *) printf 'warning: local.env: unknown setting %s (ignored)\n' "$key" >&2 ;;
+        esac
+    done <"$local_env"
+fi
+github_user=${env_github_user:-$file_github_user}
+[ -n "$github_user" ] || github_user=$(git config github.user 2>/dev/null) || github_user=
+
+default_code_dir="$HOME/code/$(basename -- "$project_dir")"
+code_dir=${env_code_dir:-${file_code_dir:-$default_code_dir}}
 case $code_dir in
     "~"/*) code_dir="$HOME/${code_dir#"~/"}" ;;
     "~") code_dir=$HOME ;;
 esac
+code_dir=${code_dir%/}
 
 mode=${1:-clone}
 case $mode in
@@ -28,7 +62,63 @@ case $mode in
         ;;
 esac
 
-[ "$mode" = status ] && printf 'code directory: %s\n' "$code_dir"
+if [ "$mode" = status ]; then
+    printf 'code directory: %s\n' "$code_dir"
+    printf 'GITHUB_USER: %s\n' "${github_user:-(not set)}"
+fi
+
+# Give Claude Code access to a code directory other than the default one, in the
+# machine-local .claude/settings.local.json (the shared settings.json has the default)
+claude_local_settings() {
+    settings="$project_dir/.claude/settings.local.json"
+    tilde='~'
+    case $code_dir in
+        "$HOME"/*) rule="$tilde/${code_dir#"$HOME"/}" ;; # Claude Code expands ~ itself
+        /*) rule="/$code_dir" ;; # Claude Code writes an absolute path as //path
+        *) rule=$code_dir ;;
+    esac
+    snippet=$(
+        cat <<EOF
+{
+  "permissions": {
+    "additionalDirectories": [
+      "$code_dir/"
+    ],
+    "allow": [
+      "Read($rule/**)",
+      "Edit($rule/**)"
+    ]
+  }
+}
+EOF
+    )
+    if [ ! -e "$settings" ]; then
+        mkdir -p "$(dirname -- "$settings")"
+        printf '%s\n' "$snippet" >"$settings"
+        printf 'wrote    .claude/settings.local.json (Claude Code access to %s)\n' "$code_dir"
+    elif ! grep -qF "\"$code_dir/\"" "$settings"; then
+        printf 'note: .claude/settings.local.json exists; to give Claude Code access to %s, merge in:\n%s\n' \
+            "$code_dir" "$snippet" >&2
+    fi
+}
+
+[ "$mode" = clone ] && [ "$code_dir" != "$default_code_dir" ] && claude_local_settings
+
+# Replace every {user} in $1 with $github_user
+resolve() {
+    s=$1
+    r=
+    while :; do
+        case $s in
+            *"{user}"*)
+                r="$r${s%%"{user}"*}$github_user"
+                s=${s#*"{user}"}
+                ;;
+            *) break ;;
+        esac
+    done
+    printf '%s%s' "$r" "$s"
+}
 
 # Add the `upstream` remote to $dest if it is missing, and fetch it
 add_upstream() {
@@ -63,8 +153,25 @@ while read -r path url rest; do
         esac
     done
 
+    # Resolve {user}, never falling back to someone else's fork
+    case "$url $upstream" in
+        *"{user}"*)
+            if [ -z "$github_user" ]; then
+                printf 'error: %s: repos.txt uses {user}, but GITHUB_USER is not set;\n' "$path" >&2
+                printf '  copy local.env.example to local.env and set GITHUB_USER (or run git config --global github.user <name>)\n' >&2
+                failed=1
+                continue
+            fi
+            url=$(resolve "$url")
+            upstream=$(resolve "$upstream")
+            ;;
+    esac
+    [ "$upstream" = "$url" ] && upstream=
+
+    current_origin=
     current_upstream=
     if [ -d "$dest/.git" ]; then
+        current_origin=$(git -C "$dest" remote get-url origin 2>/dev/null) || current_origin=
         current_upstream=$(git -C "$dest" remote get-url upstream 2>/dev/null) || current_upstream=
     fi
 
@@ -72,6 +179,9 @@ while read -r path url rest; do
         if [ -d "$dest/.git" ]; then
             printf '== %s (%s)\n' "$path" "$(git -C "$dest" describe --tags --always 2>/dev/null || echo '?')"
             git -C "$dest" status --short --branch
+            if [ "$current_origin" != "$url" ]; then
+                printf 'origin: %s (DIFFERS from repos.txt: %s)\n' "${current_origin:-(none)}" "$url"
+            fi
             if [ -n "$upstream" ]; then
                 if [ -z "$current_upstream" ]; then
                     printf 'upstream: %s (MISSING, run pixi run bootstrap)\n' "$upstream"
@@ -89,6 +199,10 @@ while read -r path url rest; do
 
     if [ -d "$dest/.git" ]; then
         printf 'present  %s\n' "$path"
+        if [ "$current_origin" != "$url" ]; then
+            printf 'warning: %s: origin remote %s differs from repos.txt (%s); left unchanged\n' \
+                "$path" "${current_origin:-(none)}" "$url" >&2
+        fi
         if [ -n "$upstream" ]; then
             if [ -z "$current_upstream" ]; then
                 add_upstream || failed=1
@@ -113,6 +227,6 @@ while read -r path url rest; do
 done <"$manifest"
 
 [ "$failed" -eq 0 ] || {
-    echo "one or more clones or upstream remotes failed" >&2
+    echo "one or more repos could not be cloned or given an upstream remote" >&2
     exit 1
 }
