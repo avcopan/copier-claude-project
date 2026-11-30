@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-30
+
 ### Added
 
 - Per-person forks: `{user}` in a `repos.txt` URL (and in `upstream=`) is replaced by `GITHUB_USER`, so each collaborator clones their own fork from the same line. `GITHUB_USER` comes from the environment, else `local.env`, else `git config github.user`; if it isn't set, `pixi run bootstrap` stops with an error for those lines instead of cloning someone else's fork. An `upstream=` that resolves to the repo's own URL is skipped
