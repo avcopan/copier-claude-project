@@ -22,7 +22,8 @@ The code directory is `~/code/{{project_name}}/` unless `local.env` sets `CODE_D
 - Before working in a code repo, read its `CLAUDE.md`, `AGENTS.md`, and `README.md`, if they exist.
   Claude Code does not load them automatically, since the code repos are outside this directory.
   Follow that repo's own conventions.
-  The user decides when to push.
+  Push a feature branch (any branch but `main`) after committing, so the user can open the pull request and see CI.
+  Push `main` only when the user asks for that push (asking for one push doesn't cover later ones), and never force-push or run a release.
 - Keep each code repo's `CLAUDE.md` standalone: it should only say things that hold for anyone who clones that repo on any machine.
   Facts about this workspace (where TODOs live, where sibling repos are cloned, how the repos relate to this project) go in this repo instead.
 - If a repo listed in `repos.txt` is missing, ask the user to run `pixi run bootstrap`.

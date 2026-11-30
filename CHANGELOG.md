@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Pushing code repos: Claude pushes a feature branch after committing, but pushes `main` only when the user asks for that push, and never force-pushes or releases (before, the user decided every push)
 - Intent statements and decisions are attributed by GitHub handle (`(<name>, YYYY-MM-DD)`) instead of `(the user, …)`. A new statement that contradicts someone else's doesn't rewrite it: both views are kept as an open question under "What isn't clear yet"
 - The rules no longer assume `~/proj/<name>` and `~/code/<name>`: they speak of this repo and the code directory
 - The README explains how the template works, how to share a project, and how to resolve update conflicts
