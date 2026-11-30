@@ -34,6 +34,7 @@ It needs a `PLAN.md` in the layout; migrate first if there isn't one.
 
 In every stage, write the files and leave them uncommitted for the user to review.
 Commit when they say so.
+In a shared project, run `git pull --rebase` before you start, so you work from everyone's latest files (see "Working with collaborators" in `.claude/rules/project.md`).
 
 ## Gather: write `PROMPT.md`
 
@@ -61,7 +62,7 @@ This works best in a fresh session, so the plan comes from the prompt and the re
 If this session already holds a lot of other context, suggest starting a new one.
 
 1. Follow `PROMPT.md`: read what it lists, in its order.
-2. Write **`VISION.md`** from [`templates/VISION.md`](templates/VISION.md): the architecture and its rationale, the design principles, the names, and a decision log holding the decisions already made, each with its date and status.
+2. Write **`VISION.md`** from [`templates/VISION.md`](templates/VISION.md): the architecture and its rationale, the design principles, the names, and a decision log holding the decisions already made, each with its date, its status and, in a shared project, who made it.
 3. Write **`PLAN.md`** from [`templates/PLAN.md`](templates/PLAN.md).
    - `## Now` holds the open steps of the first phase as a flat checklist.
    - Later phases have checkable steps, a deliverable, and a way to verify them.

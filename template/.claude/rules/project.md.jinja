@@ -47,13 +47,25 @@ It stays in this repo; code repos keep their own docs standalone.
   Commit, push, and say where it went.
   If `intent/` doesn't exist yet, create it from the `project-plan` skill's `templates/intent/`.
 - Write by topic, in the present tense: rewrite a superseded statement in place rather than appending, and leave the history to git and the decision log.
-  Say whose a statement is and when (`(the user, YYYY-MM-DD)`) where a reader needs it, and mark anything not yet decided as proposed or open.
+  Say whose a statement is and when (`(<name>, YYYY-MM-DD)`, with the person's GitHub handle: `GITHUB_USER` in `local.env`, else `git config github.user`, else `git config user.name`) where a reader needs it, and mark anything not yet decided as proposed or open.
 - A new statement that contradicts an existing one is raised with the user, not silently replaced.
+  If the existing statement is someone else's, don't rewrite it: record both views, each attributed, as an open question under "What isn't clear yet", and tell the user.
 - Each file ends with "What isn't clear yet", the gaps in the understanding as questions.
   Ask one when it becomes relevant, and move the answer into the body.
 - **Split** a group of statements into its own file when it clearly belongs together (a package, a topic), or when a file passes about 500 lines.
   Move each statement to exactly one file, fix links to the moved sections, and update the README in the same commit.
 - Before ending a decision session, check that the context of every answer landed there.
+
+## Working with collaborators
+
+A project repo can be shared: everyone works from the same intent, vision and plan, each with their own clones and forks of the code repos.
+
+- **Sync.** Run `git pull --rebase` in this repo before editing the planning or intent files, and again before pushing.
+  Stage only the files you edited (`git add <file>…`, never `git add -A` or `git commit -a`), so someone else's work in progress isn't committed under your message.
+- **Forks.** For a repo whose `repos.txt` URL has `{user}`, `origin` is the user's own fork: push branches there, and open pull requests against `upstream`.
+- **Shared, not personal.** The conventions the project depends on (how code is written, tested and organized) must be reachable from this repo: in `CLAUDE.md`, or `@`-imported from it.
+  Only purely personal workflow (editor, model choice and usage, machines) stays in a person's `~/.claude/CLAUDE.md`.
+  When you apply a preference that only the user's global instructions give, and the project depends on it, suggest moving it here.
 
 ## Planning documents
 

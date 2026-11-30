@@ -166,7 +166,8 @@ Unlike the planning files it doesn't need a plan: `.claude/rules/project.md` tel
 So nothing is lost for lack of a file: an aside with no clear home goes in `general.md`.
 **Not a log:** superseded statements are rewritten in place; the dated decisions stay in the `VISION.md` decision log, which links to the sections they changed.
 **Converging:** its last section, "What isn't clear yet", lists the gaps Claude has noticed, as questions; Claude asks one when it becomes relevant and moves the answer into the body, and `/project-plan` lists them in its status report.
-**Contradictions** with an existing statement are raised with you, not silently replaced.
+**Contradictions** with an existing statement are raised with you, not silently replaced; in a shared project, a statement by someone else is never rewritten, and both views are kept as an open question.
+**Attributed by name:** a statement says whose it is where a reader needs that, as `(<GitHub handle>, YYYY-MM-DD)`.
 It stays in the private project repo; the code repos keep their own docs standalone.
 
 ### Updating Against Template Changes
