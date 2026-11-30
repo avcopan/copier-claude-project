@@ -16,7 +16,8 @@ Read the relevant section before changing anything.
   Also test `pixi run copier-update` and releases by hand in a real project generated from the template.
 - `pixi run pre-commit` runs this repo's hooks (shellcheck on all scripts, actionlint, clean-tree check).
 - Releases: add CHANGELOG `[Unreleased]` entries, then `pixi run release X.Y.Z` (tbump tags and pushes; `release.yml` runs the hooks, then makes a GitHub release).
-  The user does all pushes and releases: commit and prepare a release (CHANGELOG entries, passing hooks, clean tree), then say the version to use, but never run `git push` or `pixi run release`.
+  Work on a feature branch and push it after committing; push `main` only when the user asks for that push, and never force-push.
+  The user does all releases: commit and prepare a release (CHANGELOG entries, passing hooks, clean tree), then say the version to use, but never run `pixi run release`.
   `copier update` follows the latest tag.
   README-only changes are not released.
 
