@@ -3,14 +3,38 @@
 {{description}}
 {% endif %}
 This is a project repo for working on the code repos listed in `repos.txt` with Claude Code.
-The code repos are cloned into `~/code/{{project_name}}/`, which is not a Git repo.
+It holds what Claude should know about them: how the codes are meant to work (`intent/`), what is being built and what is left (`VISION.md`, `PLAN.md`), and instructions (`CLAUDE.md`, `.claude/rules/project.md`).
+The code repos are cloned into the code directory, `~/code/{{project_name}}/` unless `local.env` sets `CODE_DIR`, which is not a Git repo.
+
+## Joining This Project
+
+1. **Install the tools:** [Pixi](https://pixi.prefix.dev/latest/installation/) and [Claude Code](https://code.claude.com/).
+2. **Fork the shared code repos.**
+   The lines of `repos.txt` with `{user}` in the URL are the repos everyone works on in their own fork; fork each one on GitHub (its `upstream=` URL is the original).
+   List them with:
+   ```sh
+   grep '{user}' repos.txt
+   ```
+3. **Clone this repo and set it up:**
+   ```sh
+   git clone <this repo's URL> ~/proj/{{project_name}}
+   cd ~/proj/{{project_name}}
+   cp local.env.example local.env   # set GITHUB_USER, and CODE_DIR if you want the code elsewhere
+   pixi run bootstrap               # clones your forks and the other repos
+   pixi run status                  # shows the state of each repo
+   ```
+4. **Trust the folder.**
+   Run `claude` here and accept the workspace trust dialog, since Claude Code only applies the permissions in `.claude/settings.json` to trusted folders.
+
+Start here: [`intent/README.md`](intent/README.md), [`VISION.md`](VISION.md), and [`PLAN.md`](PLAN.md) (if they exist yet).
 
 ## Set Up on a New Machine
 
 ```sh
 git clone <this repo's URL> ~/proj/{{project_name}}
 cd ~/proj/{{project_name}}
-pixi run bootstrap   # clones the repos in repos.txt into ~/code/{{project_name}}
+cp local.env.example local.env   # if repos.txt has {user} lines, or for another code directory
+pixi run bootstrap               # clones the repos in repos.txt into the code directory
 claude
 ```
 
@@ -19,7 +43,13 @@ claude
 
 ## Add a Code Repo
 
-Add a `<name> <url> [branch]` line to `repos.txt`, then run `pixi run bootstrap`, and commit.
+Add a line to `repos.txt`, then run `pixi run bootstrap`, and commit:
+```
+<name>  <url>  [branch]  [upstream=<url>]
+```
+`upstream=<url>` adds the original of a fork as the `upstream` remote.
+Write `{user}` for the GitHub user in the URL of a repo that each person works on in their own fork (`git@github.com:{user}/<name>.git`); bootstrap replaces it with each person's `GITHUB_USER`.
+The comments at the top of `repos.txt` have the details.
 
 ## Update Against Template Changes
 
@@ -29,3 +59,4 @@ To pull in changes to the template, run the following in a clean working tree.
 ```sh
 pixi run copier-update
 ```
+To resolve conflicts, see [its README](https://github.com/avcopan/copier-claude-project#resolving-conflicts).

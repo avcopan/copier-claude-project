@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Per-person forks: `{user}` in a `repos.txt` URL (and in `upstream=`) is replaced by `GITHUB_USER`, so each collaborator clones their own fork from the same line. `GITHUB_USER` comes from the environment, else `local.env`, else `git config github.user`; if it isn't set, `pixi run bootstrap` stops with an error for those lines instead of cloning someone else's fork. An `upstream=` that resolves to the repo's own URL is skipped
+- `local.env` (gitignored, documented in the new template-owned `local.env.example`) holds the per-machine `GITHUB_USER` and `CODE_DIR`. For a non-default code directory, `pixi run bootstrap` writes `.claude/settings.local.json` giving Claude Code access to it (or prints the lines to add if the file exists)
+- `pixi run status` prints the resolved `GITHUB_USER` and flags a clone whose `origin` differs from `repos.txt`; `pixi run bootstrap` warns about it
+- A "Working with collaborators" section in `.claude/rules/project.md`: `git pull --rebase` before editing the planning or intent files and before pushing, stage only your own files, push code branches to your fork and open pull requests against `upstream`, and keep the conventions the project depends on reachable from the project, not only from one person's `~/.claude/CLAUDE.md`
+- A "Joining this project" section in the generated README
+
+### Changed
+
+- Intent statements and decisions are attributed by GitHub handle (`(<name>, YYYY-MM-DD)`) instead of `(the user, …)`. A new statement that contradicts someone else's doesn't rewrite it: both views are kept as an open question under "What isn't clear yet"
+- The rules no longer assume `~/proj/<name>` and `~/code/<name>`: they speak of this repo and the code directory
+- The README explains how the template works, how to share a project, and how to resolve update conflicts
+
+### Removed
+
+- The rules' and the `project-plan` skill's references to a private reference library at `~/proj/ref` (the shared reference library is read only if your global instructions name one), and the pointer to its notes on resolving update conflicts (now in the README)
+
 ## [0.0.9] - 2026-11-30
 
 ### Changed

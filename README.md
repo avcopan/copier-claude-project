@@ -6,27 +6,39 @@
 
 A [copier](https://copier.readthedocs.io/) template for setting up project repositories for working on code with [Claude Code](https://code.claude.com/).
 It is a minimal companion to [copier-pixi-python](https://github.com/avcopan/copier-pixi-python) and [copier-pixi-rust](https://github.com/avcopan/copier-pixi-rust).
-This is primarily for my own development.
 
-## Layout
+## How It Works
 
-Each project has a private project repository, which holds the context for Claude Code, and a parent folder for the code repositories being developed in it.
+A project that spans several code repos needs somewhere to keep what Claude should know about all of them: how the codes fit together, what they are meant to do, what has been decided, and what is left.
+That goes in a **project repo**, a small private Git repo that you run `claude` in.
+The code repos themselves are cloned next to it, into a **code directory** that Claude Code is given access to.
+The project repo never tracks the commits or branches of the code repos; it only lists them in `repos.txt`.
 For a project named `sm`:
 
 | path | Git repo? | what it holds |
 |---|---|---|
-| `~/proj/sm/` | yes (private) | Instructions for Claude, notes, TODOs, plans, reference files, and the `repos.txt` list of code repos |
-| `~/code/sm/` | no | Just a parent folder for the code repos |
+| `~/proj/sm/` | yes (private) | The project repo: instructions for Claude, notes, plans, reference files, and the `repos.txt` list of code repos |
+| `~/code/sm/` | no | The code directory: just a parent folder for the code repos |
 | `~/code/sm/<repo>/` | yes | The code repositories being developed, cloned by `pixi run bootstrap` |
 
-The project repo never tracks the commits or branches of the code repos.
-Use the same paths on every machine, since Claude Code stores session history and memory by the project's absolute path.
+The project repo can live anywhere, and the code directory can be changed per machine (see [`local.env`](#generated-files)).
+Claude Code stores session history and memory by the project's absolute path, so keeping the same paths on all your machines is simplest.
+
+Within the project repo, Claude keeps three kinds of context, each in its own files:
+
+| context | files | what it is for |
+|---|---|---|
+| **Intent** | `intent/` | How the codes are meant to work and be used, and why: the current understanding, by topic, grown from your answers and asides (see [below](#intent-doc)) |
+| **Vision and plan** | `VISION.md`, `PLAN.md`, `HISTORY.md`, `guides/` | What is being built, the open work, and the work done, written and kept current by the `/project-plan` skill (see [below](#planning-workflow)) |
+| **Instructions** | `CLAUDE.md`, `.claude/rules/project.md` | How Claude should work here: your project's own conventions, and the template's general rules |
+
+Everyone who clones the project repo gets all three, so a collaborator works from the same context as you (see [Sharing a Project](#sharing-a-project)).
 
 ## Features
 
-- A `repos.txt` list of code repos, which `pixi run bootstrap` clones into `~/code/<project_name>/`
+- A `repos.txt` list of code repos, which `pixi run bootstrap` clones into `~/code/<project_name>/`, with `{user}` URLs so each collaborator clones their own forks
 - Claude Code access to the code repos, with `.claude/settings.json`
-- Instructions for Claude on the layout, in `.claude/rules/project.md`
+- Instructions for Claude on the layout, and on working with collaborators, in `.claude/rules/project.md`
 - A planning workflow, with the `/project-plan` skill: a seed prompt, a vision, a plan of the open work, and a history of the completed work
 - A [Pixi](https://pixi.sh/) workspace, for dependencies and tasks to run and test the project's code
 - Updates against template changes with `pixi run copier-update`
@@ -77,6 +89,7 @@ cd ~/proj/<project_name>
 pixi run bootstrap
 claude
 ```
+If `repos.txt` has `{user}` lines, or you want another code directory, first copy `local.env.example` to `local.env` and fill it in.
 
 ### Usage
 
@@ -85,13 +98,14 @@ claude
 | file | owner | what it does |
 |---|---|---|
 | `repos.txt` | project | The code repos, one `<name> <url> [branch] [upstream=<url>]` line each |
+| `local.env.example` | template | Documents `local.env`, the gitignored per-machine settings: `GITHUB_USER` (for `{user}` URLs) and `CODE_DIR` (the code directory) |
 | `scripts/init.sh` | template | Sets up a new project (`pixi run init`, run once) |
 | `scripts/bootstrap.sh` | template | Clones the missing repos (`pixi run bootstrap`) and shows the state of each one (`pixi run status`) |
 | `CLAUDE.md` | project | Project-specific instructions for Claude |
 | `.claude/rules/project.md` | template | General instructions for Claude: the layout, and how to work with the code repos |
 | `.agents/skills/project-plan/` | template | The `/project-plan` skill, with skeletons for the planning documents (see [below](#planning-workflow)) |
 | `.claude/skills` | template | A symlink to `../.agents/skills`: skills live in the agent-neutral `.agents/`, and Claude Code, which only reads `.claude/`, follows the link |
-| `.claude/settings.json` | template | Gives Claude Code access to `~/code/<project_name>/` |
+| `.claude/settings.json` | template | Gives Claude Code access to `~/code/<project_name>/` (for another code directory, `pixi run bootstrap` writes `.claude/settings.local.json`) |
 | `pixi.toml` | both | The Pixi workspace, with the `init`, `bootstrap`, `status`, and `copier-update` tasks |
 | `README.md` | both | Setup instructions |
 | `scripts/copier-update.sh`, `scripts/conflicts.sh` | template | `pixi run copier-update` (see [below](#updating-against-template-changes)) |
@@ -99,7 +113,7 @@ claude
 Files owned by the project are created once and never touched by template updates (they are listed under `_skip_if_exists` in `copier.yml`).
 Files owned by the template should not be edited, since edits to them can conflict with template updates.
 Files owned by both are merged on updates as usual.
-Put machine-specific Claude Code settings in `.claude/settings.local.json`, which is ignored by Git.
+Put machine-specific settings in `local.env` and `.claude/settings.local.json`, which are ignored by Git.
 
 #### Add Code Repos
 
@@ -117,7 +131,25 @@ pixi run status      # shows the state of each repo
 The one exception is that it adds a missing `upstream` remote, so `upstream=<url>` can be added to the line of an existing clone.
 An existing `upstream` remote is never changed: if its URL differs from `repos.txt`, `pixi run bootstrap` warns and `pixi run status` flags it.
 A `<name>` can also be a `<group>/<name>` path, for repos organized into subfolders.
-To clone somewhere else than `~/code/<project_name>`, set the `CODE_DIR` environment variable.
+To clone somewhere else than `~/code/<project_name>`, set `CODE_DIR` in `local.env` (or in the environment).
+`pixi run bootstrap` then gives Claude Code access to that directory in `.claude/settings.local.json`, or prints the lines to add if that file already exists.
+
+**Forks.**
+Write `{user}` for the GitHub user in the URL of a repo that each person works on in their own fork.
+`pixi run bootstrap` replaces it with your `GITHUB_USER` (from the environment, else `local.env`, else `git config github.user`), and stops with an error if it isn't set, rather than clone someone else's fork.
+An `upstream=` that resolves to the same URL as the repo itself is skipped.
+```
+autochem  git@github.com:{user}/autochem.git  upstream=git@github.com:avcopan/autochem.git
+autoref   https://github.com/foo/autoref.git
+```
+Here, `avcopan` gets their own `autochem` with no upstream, and anyone else gets their fork with `avcopan/autochem` as `upstream`.
+`pixi run status` prints the resolved user and flags a clone whose `origin` differs from `repos.txt` (e.g. after changing `GITHUB_USER`).
+
+**HTTPS instead of SSH.**
+If you don't use SSH keys with GitHub, have Git rewrite the `git@github.com:` URLs once:
+```sh
+git config --global url."https://github.com/".insteadOf git@github.com:
+```
 
 #### Claude Code Setup
 
@@ -169,6 +201,22 @@ So nothing is lost for lack of a file: an aside with no clear home goes in `gene
 **Contradictions** with an existing statement are raised with you, not silently replaced; in a shared project, a statement by someone else is never rewritten, and both views are kept as an open question.
 **Attributed by name:** a statement says whose it is where a reader needs that, as `(<GitHub handle>, YYYY-MM-DD)`.
 It stays in the private project repo; the code repos keep their own docs standalone.
+
+### Sharing a Project
+
+A project repo can be shared with collaborators, who then work from the same intent, vision and plan.
+
+1. **Give them access.**
+   Create the project repo under a GitHub organization, or invite them as collaborators to your private repo.
+2. **Let each person work in their own forks.**
+   For the code repos you develop together, use `{user}` URLs with `upstream=` the canonical repo (see [Add Code Repos](#add-code-repos)).
+   Repos used only for reference keep a fixed URL.
+3. **They join.**
+   The generated README has a "Joining this project" section: fork the `{user}` repos, set `GITHUB_USER` in `local.env`, and run `pixi run bootstrap`.
+
+`.claude/rules/project.md` tells Claude how to work in a shared repo: pull (`git pull --rebase`) before editing the planning or intent files and before pushing, stage only its own files, push code branches to the user's fork and open pull requests against `upstream`, and attribute statements in `intent/` by GitHub handle.
+When a new statement contradicts someone else's, Claude keeps both as an open question instead of rewriting it.
+Conventions the project depends on must be reachable from the project repo (in `CLAUDE.md`, or `@`-imported from it), never only from one person's `~/.claude/CLAUDE.md`; that file is for purely personal workflow.
 
 ### Updating Against Template Changes
 
@@ -223,6 +271,7 @@ copier copy --vcs-ref=HEAD --defaults -d project_name=demo "$PWD" /tmp/demo
 cd /tmp/demo
 CODE_DIR=/tmp/demo-code pixi run init
 ```
+To test `{user}` lines, also set `GITHUB_USER`, e.g. once to your own handle and once to a collaborator's, with a different `CODE_DIR` each time.
 
 ### Releasing the Template
 
