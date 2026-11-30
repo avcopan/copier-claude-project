@@ -34,6 +34,7 @@ It needs a `PLAN.md` in the layout; migrate first if there isn't one.
 
 In every stage, write the files and leave them uncommitted for the user to review.
 Commit when they say so.
+In a shared project, run `git pull --rebase` before you start, so you work from everyone's latest files (see "Working with collaborators" in `.claude/rules/project.md`).
 
 ## Gather: write `PROMPT.md`
 
@@ -43,11 +44,11 @@ The goal is a prompt that a fresh session could turn into a good vision and plan
 2. **Take stock of the resources.**
    - The code repos in `repos.txt`: read each one's `README.md`, `CLAUDE.md` and `AGENTS.md`.
    - The intent files (`intent/`), if there are any, and the material already in this repo (papers, proposals, notes, data descriptions).
-   - The shared reference library: read `~/proj/ref/INDEX.md` and note the groups that matter here.
+   - A shared reference library, if your global instructions name one: read its index and note the parts that matter here.
 3. **Find the gaps.** List the resources that would help but aren't on disk: papers, manuals, repos to clone, data, prior art, things to ask collaborators for.
    Help the user add them.
    Material for this project alone goes in this repo, with an index file.
-   Material that other projects could use goes in the reference library, following `~/proj/ref/CLAUDE.md`.
+   Material that other projects could use goes in the shared reference library, if there is one, following its own instructions.
    Whatever can't be added yet goes in the prompt as a resource still wanted.
 4. **Write `PROMPT.md`** from [`templates/PROMPT.md`](templates/PROMPT.md).
    - Put the resources in a numbered "Read first" list, in the order to read them, with a path for each and the part that matters.
@@ -61,7 +62,7 @@ This works best in a fresh session, so the plan comes from the prompt and the re
 If this session already holds a lot of other context, suggest starting a new one.
 
 1. Follow `PROMPT.md`: read what it lists, in its order.
-2. Write **`VISION.md`** from [`templates/VISION.md`](templates/VISION.md): the architecture and its rationale, the design principles, the names, and a decision log holding the decisions already made, each with its date and status.
+2. Write **`VISION.md`** from [`templates/VISION.md`](templates/VISION.md): the architecture and its rationale, the design principles, the names, and a decision log holding the decisions already made, each with its date, its status and, in a shared project, who made it.
 3. Write **`PLAN.md`** from [`templates/PLAN.md`](templates/PLAN.md).
    - `## Now` holds the open steps of the first phase as a flat checklist.
    - Later phases have checkable steps, a deliverable, and a way to verify them.

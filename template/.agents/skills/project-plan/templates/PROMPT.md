@@ -13,7 +13,7 @@ Don't write code, create repos, or change the code repos while doing this.
 1. `CLAUDE.md` and `.claude/rules/project.md` in this repo.
 2. <The code repos: their README, CLAUDE.md, and the key source files.>
 3. <Project material in this repo: papers, proposals, data descriptions.>
-4. <Groups in the shared reference library (`~/proj/ref/INDEX.md`).>
+4. <Parts of a shared reference library, if there is one (path to its index, and the parts that matter).>
 5. <Prior art, to read only after forming your own view from the requirements.>
 
 ## My responsibilities

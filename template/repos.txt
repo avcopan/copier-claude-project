@@ -1,9 +1,15 @@
-# Code repositories for this project, cloned into ~/code/<project>/<name> by
-# `pixi run bootstrap` (see scripts/bootstrap.sh).
+# Code repositories for this project, cloned into the code directory
+# (~/code/<project>/<name>, unless local.env sets CODE_DIR) by `pixi run bootstrap`
+# (see scripts/bootstrap.sh).
 #
 # Format: one repo per line, whitespace-separated:
 #   <name>  <url>  [branch]  [upstream=<url>]
 # <name> may also be a <group>/<name> path. For a fork, upstream=<url> adds the
 # original repo as the `upstream` remote (also to existing clones that lack one).
+# {user} in a URL is replaced by each person's GITHUB_USER (see local.env.example),
+# so everyone clones their own fork; upstream is skipped when it resolves to the
+# same URL. For example:
+#   mycode  git@github.com:{user}/mycode.git  upstream=git@github.com:some-org/mycode.git
+#   theirs  https://github.com/other-org/theirs.git
 # Blank lines and lines starting with '#' are ignored. Edit by hand, then run
 # `pixi run bootstrap`.

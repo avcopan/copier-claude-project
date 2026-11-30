@@ -2,7 +2,7 @@
 
 This file says what is being built and why.
 It is the source of truth for the architecture: when the direction changes, update it first, then [`PLAN.md`](PLAN.md).
-Record each decision in the [decision log](#decision-log), with its date.
+Record each decision in the [decision log](#decision-log), with its date and, in a shared project, who made it.
 
 - [`PLAN.md`](PLAN.md) holds the open and future work.
 - [`HISTORY.md`](HISTORY.md) holds the completed work.
@@ -22,4 +22,4 @@ Record each decision in the [decision log](#decision-log), with its date.
 ## Decision log
 | date | decision | status |
 |---|---|---|
-| <YYYY-MM-DD> | <The decision, with its reason> | decided / proposed |
+| <YYYY-MM-DD> | <The decision, with its reason (and `<name>`, the GitHub handle of who made it, in a shared project)> | decided / proposed |

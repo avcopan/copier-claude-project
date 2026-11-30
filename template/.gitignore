@@ -1,4 +1,5 @@
-# Machine-local Claude Code settings
+# Machine-local settings (see local.env.example)
+local.env
 .claude/settings.local.json
 
 # OS / editor clutter
