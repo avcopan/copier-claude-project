@@ -158,6 +158,16 @@ So `PLAN.md` always shows what is left, and `HISTORY.md` shows what was done.
 A step's guide is linked from `PLAN.md` while the step is open and from `HISTORY.md` once it is done, and the file is kept.
 Once you have reviewed the generated plan, `PROMPT.md` is deleted, with a `HISTORY.md` entry naming the commit to recover it from, and the plan is edited in place from then on.
 
+#### Intent Doc
+
+`INTENT.md` holds the project's current understanding of how its codes are meant to work and be used, and why, by topic and in the present tense.
+A project spanning several codes uses an `intent/` folder instead, with a `README.md` index and one file per code.
+Unlike the planning files it doesn't need a plan: `.claude/rules/project.md` tells Claude to create it (from the skill's `templates/INTENT.md`) the first time you say how a code is meant to work, and to update it whenever an answer or aside adds to that, in any session.
+**Not a log:** superseded statements are rewritten in place; the dated decisions stay in the `VISION.md` decision log, which links to the sections they changed.
+**Converging:** its last section, "What isn't clear yet", lists the gaps Claude has noticed, as questions; Claude asks one when it becomes relevant and moves the answer into the body, and `/project-plan` lists them in its status report.
+**Contradictions** with an existing statement are raised with you, not silently replaced.
+It stays in the private project repo; the code repos keep their own docs standalone.
+
 ### Updating Against Template Changes
 
 To update your project against changes to this template, run the following in a clean working tree.

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- An intent doc: `INTENT.md` (or an `intent/` folder, one file per code, for a project spanning several codes) holds the current understanding of how the project's codes are meant to work and be used, and why. A new "Intent doc" section of `.claude/rules/project.md` tells Claude to read it before designing, to update it whenever an answer or aside says how a code is meant to work, to raise contradictions, and to keep a "What isn't clear yet" list of open questions. The `project-plan` skill has its skeleton (`templates/INTENT.md`), writes it in the Generate stage, reads it in Gather, and lists its open questions in Status
+
 ## [0.0.7] - 2026-11-20
 
 ### Added
