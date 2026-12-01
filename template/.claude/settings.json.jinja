@@ -7,5 +7,17 @@
       "Read(~/code/{{project_name}}/**)",
       "Edit(~/code/{{project_name}}/**)"
     ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'If this message carries design context (a decision, hypothesis, analogy, example or rule of thumb about how the codes or their science work), record it in intent/ first, this turn (.claude/rules/project.md, Intent doc).'"
+          }
+        ]
+      }
+    ]
   }
 }

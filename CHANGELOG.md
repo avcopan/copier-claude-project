@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Claude records more context in `intent/`, and records it sooner. In a 2026-11-30 session an analogy the user gave mid-question went unrecorded: a handoff prompt had scheduled intent capture for after the decisions, the trigger didn't obviously cover an analogy, and nothing reminded Claude mid-turn. Now the "Intent doc" rule covers hypotheses, analogies, worked examples, rules of thumb and physical or chemical intuitions as well as decisions (marked proposed until decided), and has them recorded before answering, as the turn's first edit. A prompt for a later session (and the `project-plan` skill's `PROMPT.md` and guides) never lists intent capture as a later step. A `UserPromptSubmit` hook in `.claude/settings.json` adds a one-line reminder to each message
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

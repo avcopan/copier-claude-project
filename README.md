@@ -116,7 +116,7 @@ Before working in a code repo, Claude reads that repo's `CLAUDE.md`, `AGENTS.md`
 
 What Claude does without being asked:
 - **Commits in the right repo.** Code changes are committed in the code repo; notes, intent and plans in the project repo.
-- **Records context.** When you say how a code is meant to work, even in passing, it goes in `intent/`. A decision goes in the `VISION.md` decision log, and finished work moves from `PLAN.md` to `HISTORY.md`.
+- **Records context.** When you say how a code, or the science it models, works or should work, even in passing, it goes in `intent/` before Claude answers: decisions, but also hypotheses, analogies, worked examples and rules of thumb. A hook in `.claude/settings.json` reminds Claude of this with one line on each message. A decision goes in the `VISION.md` decision log, and finished work moves from `PLAN.md` to `HISTORY.md`.
 - **Pushes with care.** In a code repo, Claude pushes a feature branch after committing, so you can open the pull request and see CI. It pushes `main` only when you ask for that push, and never force-pushes or releases. Changes to the project repo's context files are committed and pushed as they happen.
 - **Stays in sync.** It runs `git pull --rebase` in the project repo before editing the context files and before pushing, and stages only the files it edited, so a collaborator's work in progress is never swept into its commit.
 
@@ -252,7 +252,7 @@ When the template is updated, one person runs `pixi run copier-update` and pushe
 | `README.md` | both | How to set up the project |
 | `pixi.toml` | both | The Pixi workspace, with the `init`, `bootstrap`, `status` and `copier-update` tasks; add the project's own dependencies and tasks here |
 | `.claude/rules/project.md` | template | The general rules for Claude: the layout, the code repos, intent, planning, and collaborators |
-| `.claude/settings.json` | template | Gives Claude Code access to `~/code/<name>/` |
+| `.claude/settings.json` | template | Gives Claude Code access to `~/code/<name>/`, and adds the one-line intent reminder to each message |
 | `.agents/skills/project-plan/` | template | The `/project-plan` skill, and the skeletons of the planning and intent files |
 | `.claude/skills` | template | A link to `../.agents/skills`, since Claude Code only reads `.claude/` |
 | `local.env.example` | template | Documents `local.env` |

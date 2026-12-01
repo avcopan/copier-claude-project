@@ -54,6 +54,7 @@ The goal is a prompt that a fresh session could turn into a good vision and plan
    - Put the resources in a numbered "Read first" list, in the order to read them, with a path for each and the part that matters.
    - Prior art (old code, prototypes) goes last, to be read after forming a view from the requirements.
    - Say what the plan should contain, and list the questions it must raise with the user.
+   - Don't list intent capture as a step for after something else (see "Intent doc" in `.claude/rules/project.md`); if the prompt mentions intent at all, it says "record answers and asides in `intent/` as they come".
 5. Stop there. The user reviews and edits the prompt before the next stage.
 
 ## Generate: write `VISION.md`, `PLAN.md` and `HISTORY.md`
@@ -115,6 +116,7 @@ In plan mode, plan the guide itself, and write the file as the first action once
    - A `## Progress` checklist at the top tracks the steps and says what is **Next**, so a new session can resume.
    - No drills. Add a `## Reading` only for material that is highly relevant (for example one section of a paper); the user wants to get to the implementation quickly.
    - Don't write a decisions section: the decisions go in the code and prose, and into the `VISION.md` decision log at the end.
+   - Never schedule intent capture as a step: answers and asides go in `intent/` as they come, as the rules say.
 5. **Link it** from the `PLAN.md` step ("follow [the guide](guides/<file>)"), and remove from the step the open decisions it settles.
 
 While the user implements, fill in what they ask for (docstrings, derives, imports, repetitive tests) and review on request, but don't rewrite their code.
