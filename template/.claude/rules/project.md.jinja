@@ -43,9 +43,13 @@ It stays in this repo; code repos keep their own docs standalone.
   The others are split out of it by topic over time, never planned up front.
   A file about one package's code or API is named after the importable package (`autostorage.md`), or the package and a subpackage for part of one (`autoengine-es.md`); a conceptual file, or one spanning several packages, gets a topic slug (`kinetics.md`).
 - Read the README, then the files that matter, before designing anything in the project.
-- When the user's answer or aside says how a code is meant to work or be used, record it in the same turn, beside any decision record, even when the session is about something else.
+- When the user says anything about how the codes, or the science they model, work or should work, record it: decisions, but also hypotheses, analogies, worked examples, rules of thumb, and physical or chemical intuitions, which are often the most valuable context.
+  Mark one as proposed until it's decided.
+  Record it **before answering**, as the turn's first edit, so it survives a turn that heads elsewhere; this holds beside any decision record, and even when the session is about something else.
   If no file clearly fits, it goes in `general.md`: never skip one for lack of a home.
   Commit, push, and say where it went.
+- A prompt written for a later session (a seed, continuation or handoff prompt, or a guide) never lists intent capture as a step to do after something else.
+  If it mentions intent at all, it says "record answers and asides in `intent/` as they come".
   If `intent/` doesn't exist yet, create it from the `project-plan` skill's `templates/intent/`.
 - Write by topic, in the present tense: rewrite a superseded statement in place rather than appending, and leave the history to git and the decision log.
   Say whose a statement is and when (`(<name>, YYYY-MM-DD)`, with the person's GitHub handle: `GITHUB_USER` in `local.env`, else `git config github.user`, else `git config user.name`) where a reader needs it, and mark anything not yet decided as proposed or open.
@@ -55,7 +59,7 @@ It stays in this repo; code repos keep their own docs standalone.
   Ask one when it becomes relevant, and move the answer into the body.
 - **Split** a group of statements into its own file when it clearly belongs together (a package, a topic), or when a file passes about 500 lines.
   Move each statement to exactly one file, fix links to the moved sections, and update the README in the same commit.
-- Before ending a decision session, check that the context of every answer landed there.
+- Before ending a decision session, check that the context of every answer already landed there; this is a check, not the time to write it.
 
 ## Working with collaborators
 
