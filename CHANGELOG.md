@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-04
+
 ### Changed
 
 - A guide is a folder, `guides/YYYY-MM-DD-slug/`: its `README.md`, and a tested prototype (`prototype.py`, `prototype_test.py`, saved program outputs in `data/`) that Claude builds first and the user consults as an answer key when stuck. The README gives each step's detailed order (items marked boilerplate or core, each with its stub and a test with concrete values), what to take from prior art and what to leave out, and why non-obvious rules hold. A single-file guide becomes a folder when a step of it is next worked on
