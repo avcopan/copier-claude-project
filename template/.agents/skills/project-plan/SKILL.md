@@ -16,7 +16,7 @@ Skeletons for all of them are in [`templates/`](templates/).
 | `PLAN.md` | Open and future work only, starting with `## Now` |
 | `HISTORY.md` | Completed work, newest first |
 | `intent/` | How the codes are meant to work and be used, and why: the current understanding, starting in `general.md` and split by topic or package over time, each file ending with "What isn't clear yet"; `README.md` indexes the files. Unlike the others it can exist without a plan; `.claude/rules/project.md` ("Intent doc") says how it grows |
-| `guides/YYYY-MM-DD-short-slug.md` | A guide for one `PLAN.md` step (the date it was written): code skeletons and the steps to implement, each with a check. A folder `guides/<slug>/README.md` is allowed when the guide has support files (scripts, data, spec code) |
+| `guides/YYYY-MM-DD-short-slug/` | A guide for one `PLAN.md` step (the date it was written), a folder: `README.md` (code skeletons and the steps to implement, each with a check), a tested `prototype.py` with `prototype_test.py` (or the language's equivalent), and `data/` for saved program output the tests read |
 
 ## Pick the stage
 
@@ -101,7 +101,7 @@ Nothing may be lost: every item in the old files ends up in exactly one of the n
 ## Write a guide for a step
 
 A guide turns one `## Now` step into a document the user follows to write the code themselves.
-Its value is the skeleton (types, signatures, test stubs), so the user doesn't type boilerplate from memory, and the list of what to implement, so they spend their time on the real work.
+Its value is the skeleton (types, signatures, test stubs), so the user doesn't type boilerplate from memory, the detailed order of what to implement, so they spend their time on the real work, and a tested prototype: an answer key the user looks at when stuck, while going their own way.
 It must outlive the session: write it to `guides/`, never only into Claude's plan file.
 In plan mode, plan the guide itself, and write the file as the first action once the plan is approved.
 
@@ -109,17 +109,26 @@ In plan mode, plan the guide itself, and write the file as the first action once
 2. **Read** the files and code the step names, the decision-log rows it cites, and the code repo's `CLAUDE.md`, `AGENTS.md` and `README.md`.
 3. **Ask the user** for every design decision the step leaves open, each with a recommendation.
    Don't decide them yourself.
-4. **Write `guides/<today>-<short-slug>.md`** from [`templates/GUIDE.md`](templates/GUIDE.md).
-   Name it like the reference library's files: lowercase, hyphens, ASCII.
-   - Code first: for each step, fenced code with the skeleton to start from (definitions, signatures, test stubs with `todo!()`/`...` bodies), then a short description of what to implement and the edge cases. Don't write the implementation itself.
+4. **Build the prototype first**, in `guides/<today>-<short-slug>/`: `prototype.py` and `prototype_test.py` (`prototype.rs` with its `#[cfg(test)]` module for Rust), the step's code worked out and tested, runnable against the code repo's environment.
+   Whatever code Claude works out while writing the guide goes here, never only in the session.
+   Check claims about outside programs by running them, and save the outputs the tests read (successful and failed runs) in `data/`.
+   The prototype is an answer key, not a template: it may simplify (a local copy of a type the step changes), and it says where each piece goes in the code repo.
+5. **Write `guides/<today>-<short-slug>/README.md`** from [`templates/GUIDE.md`](templates/GUIDE.md), with the skeletons and stubs taken from the prototype.
+   Name the folder like the reference library's files: lowercase, hyphens, ASCII.
+   - Near the top, link the prototype and say how to run its tests.
+   - When the step borrows from prior art, say what to take and what to leave out, with file and line.
+   - Code first: for each step, fenced code with the skeleton to start from (definitions, signatures with docstrings, test stubs with `todo!()`/`...` bodies), then what to implement and the edge cases. Don't write the implementation itself into the README.
+   - Within a step, give the detailed order: numbered items, each saying whether it is boilerplate or the step's core, with its stub and its test, including the concrete values the test checks.
+   - Say why a rule holds when it isn't obvious (a measured behavior of a program, a decision), and link where it is recorded.
    - Keep steps small, each ending in a **Check** the user can run.
    - A `## Progress` checklist at the top tracks the steps and says what is **Next**, so a new session can resume.
    - No drills. Add a `## Reading` only for material that is highly relevant (for example one section of a paper); the user wants to get to the implementation quickly.
    - Don't write a decisions section: the decisions go in the code and prose, and into the `VISION.md` decision log at the end.
    - Never schedule intent capture as a step: answers and asides go in `intent/` as they come, as the rules say.
-5. **Link it** from the `PLAN.md` step ("follow [the guide](guides/<file>)"), and remove from the step the open decisions it settles.
+6. **Link it** from the `PLAN.md` step ("follow [the guide](guides/<folder>/README.md)"), and remove from the step the open decisions it settles.
 
 While the user implements, fill in what they ask for (docstrings, derives, imports, repetitive tests) and review on request, but don't rewrite their code.
+A guide written before this layout (a single `.md` file) becomes a folder (`git mv` it to `<slug>/README.md` and fix the links to it) when a step of it is next worked on, and gets its prototype one step at a time.
 When work stops part-way, update **Next** in `## Progress`: the branch, any WIP commit, and the next action.
 When the step is finished, its `HISTORY.md` entry links to the guide, and the file is kept.
 

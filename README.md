@@ -207,7 +207,7 @@ A project with a plan keeps it in these files:
 | `VISION.md` | What is being built and why: architecture, principles, names, and a dated decision log |
 | `PLAN.md` | Open work only, starting with `## Now`, the steps currently open |
 | `HISTORY.md` | Finished work, newest first: what was done, and how it differed from the plan |
-| `guides/` | Step-by-step guides for single `PLAN.md` steps: code skeletons and what to implement, each step with a check |
+| `guides/` | Step-by-step guides for single `PLAN.md` steps, one folder each: code skeletons and what to implement, each step with a check, and a tested prototype to look at when stuck |
 | `PROMPT.md` | The seed prompt the vision and plan are written from; deleted once the plan exists |
 
 None of them exist in a new project.
@@ -219,7 +219,7 @@ Run `/project-plan` in Claude Code, and it does the next thing the project needs
 | `PROMPT.md`, no plan | **Generate:** writes `VISION.md`, `PLAN.md` and `HISTORY.md` from the prompt (best in a fresh session) |
 | An older `PLAN.md` or `TODO.md` | **Migrate:** sorts each item into open work, finished work, or decisions |
 | A plan in place | **Status:** checks the open steps against the code, moves finished ones to `HISTORY.md`, and reports what is left and what isn't clear yet |
-| You ask for a guide to a step | **Write a guide:** reads the code the step touches, asks for its design decisions, and writes a guide for you to implement from. Claude fills in docstrings and boilerplate on request, but you write the code |
+| You ask for a guide to a step | **Write a guide:** reads the code the step touches, asks for its design decisions, works the step out in a tested prototype, and writes a guide for you to implement from, with the prototype beside it as an answer key. Claude fills in docstrings and boilerplate on request, but you write the code |
 
 From then on, Claude keeps the files current in every session: `PLAN.md` always shows what is left, and `HISTORY.md` what was done.
 
