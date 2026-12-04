@@ -5,6 +5,8 @@ Step: `PLAN.md` → Now, <which item>. Time: <about N hours>. Builds on: <earlie
 
 The user writes the code. Each step below gives the skeleton (types, signatures, test stubs) and says what to implement.
 Ask Claude for the boring parts: docstrings, derives, imports, `todo!()`/`...` bodies, repetitive tests.
+[`prototype.py`](prototype.py) is a tested implementation (<N> tests in [`prototype_test.py`](prototype_test.py)<, on the saved runs in [`data/`](data/)>): an answer key to compare against when stuck, not a template.
+Run its tests with `<command, from the code repo's environment>`.
 
 ## Progress
 - [ ] Step 1: <title>
@@ -13,6 +15,11 @@ Ask Claude for the boring parts: docstrings, derives, imports, `todo!()`/`...` b
 <Tick a step when its **Check** passes, with the commit hash. After an interruption, **Next:** says where to resume, plus the branch and any WIP commit.>
 
 **Next:** Step 1.
+
+<!-- Optional. When the step borrows from prior art: what to take (file and line) and what to leave out, and why. Otherwise delete this section. -->
+## What to take from <prior art>
+1. <idea>: <where it is, and how it maps here>
+- Leave out: <machinery this step doesn't need>
 
 <!-- Optional. Include only a reading that is highly relevant, e.g. one section of a paper or a few files of a reference implementation, with the part that matters. Otherwise delete this comment. -->
 ## Reading (≈ <N> min)
@@ -26,7 +33,18 @@ Ask Claude for the boring parts: docstrings, derives, imports, `todo!()`/`...` b
 <The skeleton to start from: struct or class definitions, function signatures, test stubs. Bodies are `todo!()`, `...`, or `pass`.>
 ```
 
-<What the code must do: the cases, the edge cases, the choices already made (mention the `VISION.md` decision it follows).>
+<What the code must do: the cases, the edge cases, the choices already made (mention the `VISION.md` decision it follows), and why any rule that isn't obvious holds.>
+
+<When the step has several pieces, the order, each item marked boilerplate or core:>
+1. **<item>** in `<file>` (boilerplate):
+   ```<lang>
+   <stub>
+   ```
+2. **<item>** (core): <what to implement>.
+   ```<lang>
+   <signature and docstring>
+   ```
+   Test: <the input, and the concrete values it should give>.
 
 **Check:** `<command>` <and what it should show>.
 

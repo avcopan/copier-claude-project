@@ -84,7 +84,7 @@ This section applies once the project has a `PLAN.md`.
 | `VISION.md` | What is being built and why: architecture, principles, names, and a dated decision log |
 | `PLAN.md` | Open and future work only. It starts with `## Now`, the steps currently open |
 | `HISTORY.md` | Completed work, newest first: what was done, where, and how it differed from the plan |
-| `guides/` | Guides for `PLAN.md` steps that need one: code skeletons and steps for the user to implement, named `YYYY-MM-DD-short-slug.md` (the date written). A guide may be a folder with a `README.md` and support files |
+| `guides/` | Guides for `PLAN.md` steps that need one, each a folder named `YYYY-MM-DD-short-slug/` (the date written): a `README.md` with the code skeletons and steps for the user to implement, and a tested prototype (`prototype.py`, `prototype_test.py`, saved outputs in `data/`) as an answer key |
 
 - When a step in `PLAN.md` is finished, remove it from `PLAN.md` and add it to `HISTORY.md` in the same commit.
   Never leave ticked boxes in `PLAN.md`.
