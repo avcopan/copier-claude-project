@@ -348,7 +348,7 @@ Describe your changes under the `[Unreleased]` heading of [`CHANGELOG.md`](CHANG
 ```sh
 pixi run release <new version number>
 ```
-This updates the version in `pixi.toml`, turns the `[Unreleased]` section into an entry for the new version, makes a release commit tagged with the version, and pushes both to GitHub.
+This stops if the `[Unreleased]` section is empty (`pixi run changelog-check`), then updates the version in `pixi.toml`, turns the `[Unreleased]` section into an entry for the new version, makes a release commit tagged with the version, and pushes both to GitHub.
 The [release workflow](.github/workflows/release.yml) then runs the pre-commit hooks and posts the release on GitHub.
 `pixi run copier-update` only picks up template changes once they are released.
 
